@@ -17,10 +17,67 @@ concurrency:
 
 jobs:
   release:
-    uses: Bedatty-Engineering/modules-hub/.github/workflows/release.yml@tier-1
-    with:
-      ref: ${{ github.ref_name }}
-    secrets:
-      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
-      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+    name: Semantic release
+    if: github.ref_type == 'branch' && contains(fromJSON('["main","dev"]'), github.ref_name)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ github.ref_name == 'dev' && 'alpha' || 'stable' }}
+    steps:
+      - name: Verify release bot credentials
+        env:
+          GH_TOKEN: ${{ secrets.REPOSITORY_OPERATOR }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::REPOSITORY_OPERATOR is required for releases."
+            exit 1
+          fi
+          login="$(gh api user --jq '.login')"
+          if [[ "$login" != "bedatty-bot" ]]; then
+            echo "::error::REPOSITORY_OPERATOR must authenticate as bedatty-bot (got $login)."
+            exit 1
+          fi
+          can_push="$(gh api "repos/$GH_REPO" --jq '.permissions.push // false')"
+          if [[ "$can_push" != "true" ]]; then
+            echo "::error::bedatty-bot needs repository push permission to publish releases."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+          token: ${{ secrets.REPOSITORY_OPERATOR }}
+          persist-credentials: true
+
+      - name: Materialize release branches
+        uses: Bedatty-Engineering/modules-hub/composite/config/materialize-release-branches@tier-1
+        with:
+          current_ref: ${{ github.ref_name }}
+
+      - name: Setup GPG signing
+        uses: Bedatty-Engineering/modules-hub/composite/config/setup-gpg@tier-1
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg_passphrase: ${{ secrets.GPG_PASSPHRASE }}
+          git_identity_token: ${{ secrets.REPOSITORY_OPERATOR }}
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Semantic release
+        uses: Bedatty-Engineering/modules-hub/composite/config/semantic-release@tier-1
+        with:
+          target_ref: ${{ github.ref_name }}
+          stable_ref: main
+          github_token: ${{ secrets.REPOSITORY_OPERATOR }}
+
+      - name: Update floating major tag
+        if: github.ref_name == 'main'
+        uses: Bedatty-Engineering/modules-hub/composite/config/update-floating-major-tag@tier-1

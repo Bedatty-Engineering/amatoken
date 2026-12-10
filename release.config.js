@@ -25,6 +25,10 @@ const releaseNotes = [
 ];
 
 const stableOnlyPlugins = [
+  [
+    "@semantic-release/exec",
+    { prepareCmd: "bash scripts/build-release-assets.sh ${nextRelease.version}" },
+  ],
   ["@semantic-release/changelog", { changelogFile: "CHANGELOG.md" }],
   [
     "@semantic-release/git",
@@ -34,7 +38,10 @@ const stableOnlyPlugins = [
         "chore(release): ${nextRelease.version} [changelog] [skip ci]\\n\\n${nextRelease.notes}",
     },
   ],
-  "@semantic-release/github",
+  [
+    "@semantic-release/github",
+    { assets: ["dist/amatoken-*"] },
+  ],
 ];
 
 export default {
