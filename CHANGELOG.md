@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/Bedatty-Engineering/amatoken/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+### Bug Fixes
+
+* **release:** attach binaries before immutable publication ([8717088](https://github.com/Bedatty-Engineering/amatoken/commit/8717088dffd72d2157ca83be3276854cba145fe3))
+* **release:** attach binaries before immutable publication ([#22](https://github.com/Bedatty-Engineering/amatoken/issues/22)) ([3878539](https://github.com/Bedatty-Engineering/amatoken/commit/3878539a8d7be3f744f368507ffbc6a393a6003c))
+
 ## 1.0.0 (2026-12-10)
 
 ### Features
