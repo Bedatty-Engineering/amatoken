@@ -1,10 +1,34 @@
 # amatoken
 
-<img src="assets/img/amatoken-logo.png" alt="amatoken" width="120" align="left"/>
+<table border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td><img src="assets/img/amatoken-logo.png" alt="amatoken" width="72" /></td>
+    <td><h2>Local AI usage, cost, and session dashboard</h2></td>
+  </tr>
+</table>
+
+[![Go](https://img.shields.io/badge/Go-1.23%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE)
 
 Self-hosted observability for **AI cost, usage, and session workflows**. Reads Claude Code JSONL from `~/.claude/projects/`, Codex session JSONL from `~/.codex/sessions/` when available, aggregates tokens and cost by session / project / model, and serves a single-binary dashboard with pricing, budgets, savings, and session-level operations. Pricing is pulled from **OpenRouter** automatically, and Codex model metadata can enrich model visibility when available.
 
-<br clear="all"/>
+## 🧭 Data flow
+
+```mermaid
+flowchart LR
+    C["🧠 Claude Code JSONL"] --> I["📥 Local ingestion"]
+    X["🤖 Codex JSONL (optional)"] --> I
+    I --> D["🗄️ SQLite"]
+    O["💱 OpenRouter pricing"] --> P["🧮 Pricing registry"]
+    R["📉 RTK history (optional)"] --> G["🧾 RTK reader"]
+    D --> A["🌐 HTTP API"]
+    P --> A
+    G --> A
+    A --> U["📊 Local dashboard"]
+```
+
+amatoken runs locally in a container, reads session data from mounted directories, and persists its own usage database in a Docker volume. Claude session files are mounted read-write for session export/import and deletion; Codex history is mounted read-only. RTK history and Codex model metadata are optional inputs.
 
 ---
 
@@ -160,7 +184,11 @@ docker volume create amatoken-db
 
 docker run -d --name amatoken \
   -p 2002:2002 \
-  -e CLAUDE_PROJECTS_DIR=/claude-projects   -e CODEX_SESSIONS_DIR=/codex-sessions   -e CODEX_MODEL=gpt-5-5   -e CODEX_MODELS_CACHE_PATH=/codex-home/models_cache.json   -e RTK_DB_PATH=/rtk-data/history.db   -v "$HOME/.claude/projects:/claude-projects"   -v "$HOME/.codex/sessions:/codex-sessions:ro" 
+  -e CLAUDE_PROJECTS_DIR=/claude-projects \
+  -e CODEX_SESSIONS_DIR=/codex-sessions \
+  -e CODEX_MODEL=gpt-5.5 \
+  -v "$HOME/.claude/projects:/claude-projects" \
+  -v "$HOME/.codex/sessions:/codex-sessions:ro" \
   -v "$HOME/.local/share/rtk:/rtk-data" \
   -v "$HOME/.codex:/codex-home:ro" \
   -v amatoken-db:/data \
