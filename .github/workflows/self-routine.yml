@@ -46,7 +46,9 @@ jobs:
       routine: ${{ github.event_name == 'push' && 'labels-sync' || inputs.routine || 'all' }}
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
       is_schedule: ${{ github.event_name == 'schedule' }}
-      merged_branch: ${{ github.event_name == 'pull_request' && github.event.pull_request.merged && github.event.pull_request.head.ref || '' }}
+      merged_branch: >-
+        ${{ github.event_name == 'pull_request' && github.event.pull_request.merged &&
+            github.event.pull_request.head.ref || '' }}
       labels_sync_skip_delete: true
     secrets:
       REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
