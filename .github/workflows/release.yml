@@ -54,7 +54,7 @@ jobs:
         with:
           target_ref: ${{ github.ref_name }}
           stable_ref: main
-          github_token: ${{ secrets.RELEASE_TOKEN || github.token }}
+          github_token: ${{ secrets.REPOSITORY_OPERATOR }}
 
       - name: Update floating major tag
         if: github.ref_name == 'main'
