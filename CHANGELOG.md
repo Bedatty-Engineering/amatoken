@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/Bedatty-Engineering/amatoken/compare/v1.0.1...v1.0.2) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update vulnerable chi dependency ([#29](https://github.com/Bedatty-Engineering/amatoken/issues/29)) ([c9ab568](https://github.com/Bedatty-Engineering/amatoken/commit/c9ab5687eea4dabb30ba3806e59940af0eacf039))
+
 ## [1.0.1](https://github.com/Bedatty-Engineering/amatoken/compare/v1.0.0...v1.0.1) (2026-12-10)
 
 ### Bug Fixes
