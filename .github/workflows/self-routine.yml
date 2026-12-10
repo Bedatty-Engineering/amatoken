@@ -27,11 +27,10 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
     uses: Bedatty-Engineering/modules-hub/.github/workflows/routine.yml@tier-1
     with:
-      routine: all
+      routine: ${{ github.event_name == 'push' && 'labels-sync' || 'all' }}
       dry_run: false
       is_schedule: ${{ github.event_name == 'schedule' }}
       merged_branch: ${{ github.event_name == 'pull_request' && github.event.pull_request.merged && github.event.pull_request.head.ref || '' }}
       labels_sync_skip_delete: true
-      repository_description: Self-hosted dashboard for Claude Code, Codex, and RTK usage, token costs, sessions, budgets, and model pricing.
     secrets:
       REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
