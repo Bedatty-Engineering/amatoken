@@ -1,0 +1,25 @@
+---
+name: PR auto-approval
+
+on:
+  workflow_run:
+    workflows: [Validate]
+    types: [completed]
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  approve:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/auto-approve.yml@tier-1
+    with:
+      target_branch: main
+      validation_workflow_name: Validate
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
