@@ -198,7 +198,7 @@ docker run -d --name amatoken \
   amatoken
 ```
 
-### Local dev (Go 1.23+)
+### Local dev (Go 1.24+)
 
 No Docker, hot-iterate on the code:
 
@@ -327,7 +327,7 @@ amatoken/
 └── README.md
 ```
 
-Stack: **Go 1.23+**, **chi**, **modernc.org/sqlite** (pure Go, no CGO), **fsnotify**.
+Stack: **Go 1.24+**, **chi**, **modernc.org/sqlite** (pure Go, no CGO), **fsnotify**.
 Frontend: vanilla **Alpine.js** + **Chart.js** via CDN, served as `go:embed` static
 files. Final image is ~21 MB.
 
