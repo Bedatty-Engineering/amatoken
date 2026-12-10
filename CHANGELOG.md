@@ -4,6 +4,15 @@
 
 * **release:** attach binaries before immutable publication ([8717088](https://github.com/Bedatty-Engineering/amatoken/commit/8717088dffd72d2157ca83be3276854cba145fe3))
 * **release:** attach binaries before immutable publication ([#22](https://github.com/Bedatty-Engineering/amatoken/issues/22)) ([3878539](https://github.com/Bedatty-Engineering/amatoken/commit/3878539a8d7be3f744f368507ffbc6a393a6003c))
+* **release:** update GitHub release asset uploader ([eff368d](https://github.com/Bedatty-Engineering/amatoken/commit/eff368df64773ca868da2f67b5045c05278bba31))
+* **release:** update GitHub release asset uploader ([#23](https://github.com/Bedatty-Engineering/amatoken/issues/23)) ([f88d191](https://github.com/Bedatty-Engineering/amatoken/commit/f88d1916721966f43ccb2f844e3d28e5c8efe635))
+
+## [1.0.1](https://github.com/Bedatty-Engineering/amatoken/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+### Bug Fixes
+
+* **release:** attach binaries before immutable publication ([8717088](https://github.com/Bedatty-Engineering/amatoken/commit/8717088dffd72d2157ca83be3276854cba145fe3))
+* **release:** attach binaries before immutable publication ([#22](https://github.com/Bedatty-Engineering/amatoken/issues/22)) ([3878539](https://github.com/Bedatty-Engineering/amatoken/commit/3878539a8d7be3f744f368507ffbc6a393a6003c))
 
 ## 1.0.0 (2026-12-10)
 
