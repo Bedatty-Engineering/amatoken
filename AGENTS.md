@@ -46,3 +46,8 @@ When changing the embedded dashboard or migrations, verify the server tests and 
 - Keep the local release and build workflows' distinct responsibilities: release creation uses the shared modules-hub components; published releases trigger artifact and container builds.
 - Check the current modules-hub tier and workflow contracts before changing reusable workflow references. Keep third-party actions pinned as already configured.
 - Do not run the release workflow or publish tags/images as part of ordinary validation.
+
+## README footer
+
+- End the repository README with the shared Bedatty Engineering footer from [the organization README](https://github.com/Bedatty-Engineering/.github/blob/main/README.md). Keep it identical across repositories.
+- Do not add a separate `Credits` section just to repeat Bedatty Engineering ownership or maintainer attribution. Keep license and copyright notices in their own section.

@@ -376,3 +376,10 @@ amatoken is the *measurement* tool — but here's what tends to move the needle:
 ## License
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://github.com/Bedatty-Engineering"><strong>Bedatty Engineering</strong></a> — personal projects and experiments<br />
+  <sub>Thank you for stopping by.</sub>
+</p>
