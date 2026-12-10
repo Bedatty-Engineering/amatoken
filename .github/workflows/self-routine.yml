@@ -1,0 +1,36 @@
+name: Repository Routines
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main, dev]
+    paths:
+      - .github/labels.yml
+      - .github/workflows/self-routine.yml
+  pull_request:
+    types: [closed]
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: repository-routines-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  routine:
+    if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/routine.yml@tier-1
+    with:
+      routine: ${{ github.event_name == 'push' && 'labels-sync' || 'all' }}
+      dry_run: false
+      is_schedule: ${{ github.event_name == 'schedule' }}
+      merged_branch: ${{ github.event_name == 'pull_request' && github.event.pull_request.merged && github.event.pull_request.head.ref || '' }}
+      labels_sync_skip_delete: true
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
