@@ -10,7 +10,7 @@ RUN cp assets/img/amatoken-logo.png internal/httpapi/static/logo.png \
 RUN go mod tidy
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/amatoken ./cmd/server
 
-FROM alpine:3.20
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata && mkdir -p /data && chmod 777 /data
 COPY --from=build /out/amatoken /usr/local/bin/amatoken
 COPY docker-entrypoint.sh /
