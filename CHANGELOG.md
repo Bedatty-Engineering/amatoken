@@ -1,3 +1,12 @@
+# Changelog
+
+## [v1.0.3](https://github.com/Bedatty-Engineering/amatoken/releases/tag/v1.0.3) (2026-12-11)
+
+### Bug Fixes
+
+* **release:** align with shared release workflow ([915433e](https://github.com/Bedatty-Engineering/amatoken/commit/915433e3c7d52a6095c28004e4c2e57d8e2a1ac2))
+* **release:** align with shared release workflow ([#45](https://github.com/Bedatty-Engineering/amatoken/issues/45)) ([9171620](https://github.com/Bedatty-Engineering/amatoken/commit/9171620c6e307f8ca7492df60d57fc5e7822d110))
+
 ## [1.0.3](https://github.com/Bedatty-Engineering/amatoken/compare/v1.0.2...v1.0.3) (2026-12-11)
 
 ### Bug Fixes
@@ -82,3 +91,4 @@
 
 * **release:** use v-prefixed modules-hub tag ([b69c7ef](https://github.com/Bedatty-Engineering/amatoken/commit/b69c7efb4cef83a818dedf50c32e09e3507ce445))
 * **scripts:** use AMATOKEN_UID/GID — UID is readonly in bash ([3404e70](https://github.com/Bedatty-Engineering/amatoken/commit/3404e708a6854276cf4bd0d501b5c5a986a05b3f))
+
