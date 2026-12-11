@@ -4,6 +4,8 @@ name: Release
 on:
   push:
     branches: [main, dev]
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -59,3 +61,20 @@ jobs:
       - name: Update floating major tag
         if: github.ref_name == 'main'
         uses: Bedatty-Engineering/modules-hub/composite/config/update-floating-major-tag@v1
+
+  changelog:
+    name: Update stable changelog and release notes
+    if: >-
+      github.event_name == 'release' &&
+      github.event.action == 'published' &&
+      github.event.release.prerelease == false
+    permissions:
+      contents: write
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/update-changelog.yml@tier-1
+    with:
+      release_tag: ${{ github.event.release.tag_name }}
+      release_url: ${{ github.event.release.html_url }}
+      release_date: ${{ github.event.release.published_at }}
+      release_body: ${{ github.event.release.body }}
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
