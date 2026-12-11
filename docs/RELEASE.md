@@ -15,8 +15,7 @@ still a draft, so immutable releases include all four binaries and checksums.
 | `dev`  | `alpha` (prerelease) | `vX.Y.Z-alpha.N` |
 
 A merge to `dev` produces an alpha; a merge to `main` produces (or promotes to)
-a stable release. The `v<MAJOR>` floating tag (e.g. `v1`) is updated only on
-stable releases on `main`.
+a stable release. Releases use only their immutable semantic-version tags.
 
 ## Commit conventions
 
@@ -103,7 +102,7 @@ the protected paths. Otherwise the post-release commit will be rejected.
 3. For a stable release, semantic-release builds `linux/{amd64,arm64}` and
    `darwin/{amd64,arm64}` binaries plus SHA-256 files during `prepare`.
 4. The GitHub plugin creates a draft, uploads the generated files, then
-   publishes the release. The floating `v<major>` tag is updated afterward.
+   publishes the release.
 5. Publishing triggers `build.yml`, which builds and pushes the multi-arch image
    to `ghcr.io/Bedatty-Engineering/amatoken`.
 

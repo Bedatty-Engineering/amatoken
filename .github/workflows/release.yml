@@ -78,6 +78,3 @@ jobs:
           stable_ref: main
           github_token: ${{ secrets.REPOSITORY_OPERATOR }}
 
-      - name: Update floating major tag
-        if: github.ref_name == 'main'
-        uses: Bedatty-Engineering/modules-hub/composite/config/update-floating-major-tag@tier-1
