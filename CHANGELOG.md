@@ -1,3 +1,10 @@
+## [1.0.3](https://github.com/Bedatty-Engineering/amatoken/compare/v1.0.2...v1.0.3) (2026-12-11)
+
+### Bug Fixes
+
+* **release:** align with shared release workflow ([915433e](https://github.com/Bedatty-Engineering/amatoken/commit/915433e3c7d52a6095c28004e4c2e57d8e2a1ac2))
+* **release:** align with shared release workflow ([#45](https://github.com/Bedatty-Engineering/amatoken/issues/45)) ([9171620](https://github.com/Bedatty-Engineering/amatoken/commit/9171620c6e307f8ca7492df60d57fc5e7822d110))
+
 ## [1.0.2](https://github.com/Bedatty-Engineering/amatoken/compare/v1.0.1...v1.0.2) (2026-12-10)
 
 ### Bug Fixes
