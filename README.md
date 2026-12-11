@@ -198,7 +198,7 @@ docker run -d --name amatoken \
   amatoken
 ```
 
-### Local dev (Go 1.23+)
+### Local dev (Go 1.24+)
 
 No Docker, hot-iterate on the code:
 
@@ -327,7 +327,7 @@ amatoken/
 └── README.md
 ```
 
-Stack: **Go 1.23+**, **chi**, **modernc.org/sqlite** (pure Go, no CGO), **fsnotify**.
+Stack: **Go 1.24+**, **chi**, **modernc.org/sqlite** (pure Go, no CGO), **fsnotify**.
 Frontend: vanilla **Alpine.js** + **Chart.js** via CDN, served as `go:embed` static
 files. Final image is ~21 MB.
 
@@ -335,11 +335,11 @@ files. Final image is ~21 MB.
 
 ## Releases
 
-amatoken uses [semantic-release](https://semantic-release.gitbook.io/) wired
-through [`Bedatty-Engineering/modules-hub@v1.4.2`](https://github.com/Bedatty-Engineering/modules-hub).
-Versions are derived from Conventional Commits; the tag-triggered build workflow publishes binaries for
-`linux/{amd64,arm64}` and `darwin/{amd64,arm64}` to each GitHub Release and pushes a multi-arch image to
-`ghcr.io/Bedatty-Engineering/amatoken`. Branch model: `main` → `latest` (stable), `dev` → `alpha` prereleases.
+amatoken uses [semantic-release](https://semantic-release.gitbook.io/) with shared release
+composites from [`Bedatty-Engineering/modules-hub@tier-1`](https://github.com/Bedatty-Engineering/modules-hub).
+Stable releases include Linux and macOS binaries with SHA-256 checksums before publication. The
+release-triggered build workflow publishes a multi-arch image to `ghcr.io/Bedatty-Engineering/amatoken`.
+Branch model: `main` → `latest` (stable), `dev` → `alpha` prereleases.
 PR and workflow hygiene validation also runs through the reusable `modules-hub` validation workflow on PRs to `main` / `dev` and pushes to `main`.
 
 See **[`docs/RELEASE.md`](docs/RELEASE.md)** for the full setup (required
@@ -376,3 +376,10 @@ amatoken is the *measurement* tool — but here's what tends to move the needle:
 ## License
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://github.com/Bedatty-Engineering"><strong>Bedatty Engineering</strong></a> — personal projects and experiments<br />
+  <sub>Thank you for stopping by.</sub>
+</p>

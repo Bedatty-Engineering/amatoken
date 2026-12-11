@@ -19,10 +19,30 @@ jobs:
   base:
     name: Base validation
     uses: Bedatty-Engineering/modules-hub/.github/workflows/validate.yml@tier-1
-    secrets: inherit
     with:
       is_pull_request: ${{ github.event_name == 'pull_request' }}
       enforce_source_branches: true
-      allowed_source_branches: "dev|hotfix/*"
+      allowed_source_branches: dev|hotfix/*|chore/*|dependabot/*
       target_branches_for_source_check: "main"
       enable_auto_labeler: true
+    secrets:
+      repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
+
+  auto-approve:
+    name: Auto-approve allowlisted PRs
+    needs: [base]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.draft == false &&
+      needs.base.result == 'success'
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: write
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/auto-approve.yml@tier-1
+    with:
+      target_branch: main
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
