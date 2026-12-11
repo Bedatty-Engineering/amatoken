@@ -1,11 +1,11 @@
 # Release pipeline
 
-amatoken uses [semantic-release](https://semantic-release.gitbook.io/) with
-shared release composites from
-[`Bedatty-Engineering/modules-hub@tier-1`](https://github.com/Bedatty-Engineering/modules-hub).
-Versions and changelogs come from **Conventional Commits**. Stable release
-assets are built before publication and attached while the GitHub Release is
-still a draft, so immutable releases include all four binaries and checksums.
+amatoken uses [semantic-release](https://semantic-release.gitbook.io/) through
+the reusable workflows in
+[`modules-hub`](https://github.com/Bedatty-Engineering/modules-hub), pinned to
+`tier-1`. Versions and changelogs come from **Conventional Commits**. The shared
+release workflow publishes tags and notes; this repository's build workflow
+attaches binaries and publishes the container image.
 
 ## Branch model
 
@@ -15,7 +15,8 @@ still a draft, so immutable releases include all four binaries and checksums.
 | `dev`  | `alpha` (prerelease) | `vX.Y.Z-alpha.N` |
 
 A merge to `dev` produces an alpha; a merge to `main` produces (or promotes to)
-a stable release. Releases use only their immutable semantic-version tags.
+a stable release. The `v<MAJOR>` floating tag (e.g. `v1`) is updated only on
+stable releases on `main`.
 
 ## Commit conventions
 
@@ -37,20 +38,30 @@ Use `feat(scope): …` to give the changelog a section.
 | `release.config.js` | semantic-release config with branch-aware plugin selection. |
 | `package.json` + `package-lock.json` | semantic-release toolchain (devDeps only — not shipped). |
 | `.github/workflows/validate.yml` | Caller — invokes `modules-hub` PR/push validation for hygiene and workflow checks. |
-| `.github/workflows/release.yml` | Local release workflow for `main` / `dev`; reuses `modules-hub` composites and installs Go before semantic-release prepares stable assets. |
-| `.github/workflows/build.yml` | Triggers when a GitHub Release is published and pushes the multi-arch Docker image to GHCR. |
-| `scripts/build-release-assets.sh` | Builds the four cross-platform binaries and SHA-256 files during semantic-release `prepare`. |
-| `CHANGELOG.md` | Generated and committed by semantic-release. |
+| `.github/workflows/release.yml` | Caller — uses shared release, stable backmerge, and changelog workflows. |
+| `.github/workflows/build.yml` | Triggers when a GitHub Release is published, checks out the release tag, builds binaries, uploads them to the GitHub Release, and pushes the Docker image to GHCR. |
+| `CHANGELOG.md` | Updated by the shared workflow after a stable release. |
 
 ## One-time setup (repo admin)
 
-The release workflow uses the shared `REPOSITORY_OPERATOR` bot secret and two GPG
-secrets configured under **Settings → Secrets and variables → Actions**:
+The release workflow needs these secrets configured under
+**Settings → Secrets and variables → Actions**:
 
-### `GPG_PRIVATE_KEY` + `GPG_PASSPHRASE`
+### 1. `REPOSITORY_OPERATOR`
 
-semantic-release commits the changelog, and the release composite signs that
-commit so the release tag/commit show as **Verified** in GitHub.
+This token must authenticate as `bedatty-bot` and have write access to this
+repository's contents, issues, pull requests, tags, and releases. The reusable
+release, backmerge, and changelog workflows use it for automated repository
+changes.
+
+```bash
+gh secret set REPOSITORY_OPERATOR --repo Bedatty-Engineering/amatoken --body "$YOUR_PAT"
+```
+
+### 2. `GPG_PRIVATE_KEY` + `GPG_PASSPHRASE`
+
+The shared release workflow signs stable changelog commits so they show as
+**Verified** in GitHub.
 
 Generate a key dedicated to this bot identity:
 
@@ -73,7 +84,8 @@ EOF
 # Export armored private key
 gpg --armor --export-secret-keys amatoken-release@users.noreply.github.com > /tmp/release.key
 
-# Export armored public key and add it to the GitHub account used for release signing.
+# Export armored public key (add this to bedatty-bot under Settings → SSH and
+# GPG keys → New GPG key)
 gpg --armor --export amatoken-release@users.noreply.github.com
 ```
 
@@ -85,10 +97,11 @@ gh secret set GPG_PASSPHRASE  --repo Bedatty-Engineering/amatoken --body "<the-p
 shred -u /tmp/release.key
 ```
 
-> The public key must be attached to `bedatty-bot` so release commits show as
-> Verified.
+> The public key must be attached to `bedatty-bot`, which owns the
+> `REPOSITORY_OPERATOR` token; otherwise commits won't show as Verified even
+> though they're signed.
 
-### Branch protection
+### 3. (Optional) Branch protection
 
 If `main` has branch protection enabled, allow the bot user to bypass required
 status checks for the changelog commit, or exclude `[skip ci]` commits from
@@ -97,14 +110,16 @@ the protected paths. Otherwise the post-release commit will be rejected.
 ## How a release happens
 
 1. PR is merged to `dev` or `main`.
-2. `release.yml` checks out with the bot token, imports the GPG key, installs Go,
-   and invokes the shared `modules-hub` release composites.
-3. For a stable release, semantic-release builds `linux/{amd64,arm64}` and
-   `darwin/{amd64,arm64}` binaries plus SHA-256 files during `prepare`.
-4. The GitHub plugin creates a draft, uploads the generated files, then
-   publishes the release.
-5. Publishing triggers `build.yml`, which builds and pushes the multi-arch image
-   to `ghcr.io/Bedatty-Engineering/amatoken`.
+2. `release.yml` calls the shared semantic-release workflow on the matching
+   branch and publishes an alpha prerelease or stable release with emoji-based
+   notes.
+3. After a new stable release, the shared backmerge workflow syncs `main` into
+   `dev` as `bedatty-bot`. `update-changelog.yml` formats the release notes and
+   adds the stable entry to `CHANGELOG.md`.
+4. The published release triggers `build.yml`, which:
+   - builds for `linux/{amd64,arm64}` and `darwin/{amd64,arm64}`
+   - uploads `amatoken-<os>-<arch>` + `amatoken-<os>-<arch>.sha256` to the release
+   - builds and pushes a multi-arch image to `ghcr.io/Bedatty-Engineering/amatoken`
 
 ## Local sanity check (no publish)
 
