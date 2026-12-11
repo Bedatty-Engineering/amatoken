@@ -8,9 +8,12 @@ updates:
       time: "09:00"
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - javascript
     commit-message:
-      prefix: "chore(deps): "
       prefix-development: "chore(deps-dev): "
+      prefix: "chore(deps): "
     groups:
       npm-security:
         applies-to: security-updates
@@ -20,9 +23,8 @@ updates:
         applies-to: version-updates
         patterns:
           - "*"
-        update-types:
-          - minor
-          - patch
+        update-types: [minor, patch]
+
   - package-ecosystem: gomod
     directory: /
     schedule:
@@ -31,6 +33,9 @@ updates:
       time: "09:00"
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - go
     commit-message:
       prefix: "chore(deps): "
     groups:
@@ -42,9 +47,8 @@ updates:
         applies-to: version-updates
         patterns:
           - "*"
-        update-types:
-          - minor
-          - patch
+        update-types: [minor, patch]
+
   - package-ecosystem: docker
     directory: /
     schedule:
@@ -52,9 +56,13 @@ updates:
       day: monday
       time: "09:00"
       timezone: America/Sao_Paulo
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - docker
     commit-message:
       prefix: "chore(deps): "
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -63,6 +71,9 @@ updates:
       time: "09:00"
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - ci
     commit-message:
       prefix: "chore(deps): "
     groups:

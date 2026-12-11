@@ -22,7 +22,7 @@ jobs:
     with:
       is_pull_request: ${{ github.event_name == 'pull_request' }}
       enforce_source_branches: true
-      allowed_source_branches: "dev|hotfix/*"
+      allowed_source_branches: dev|hotfix/*|chore/*|dependabot/*
       target_branches_for_source_check: "main"
       enable_auto_labeler: true
     secrets:
